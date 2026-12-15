@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin · Muebles Vasconcelos</title>
+<style>
+:root{--ac:#0066CC;--tx:#1D1D1F;--tx2:#6E6E73;--card:#F5F5F7;--line:#D2D2D7}
+*{box-sizing:border-box}body{font:14px/1.4 Arial,system-ui,sans-serif;color:var(--tx);margin:0;padding:16px;max-width:1100px;margin:0 auto}
+h1{font-size:23px;margin:0 0 4px}.sub{color:var(--tx2);margin:0 0 16px}
+input,button{font:inherit}input[type=password],input[type=number]{border:1px solid var(--line);border-radius:8px;padding:8px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}.btn.ghost{background:none;color:var(--ac);border:1px solid var(--ac)}
+.btn:disabled{opacity:.4}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0}.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font-weight:700;color:var(--tx2);cursor:pointer}.tab[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
+table{width:100%;border-collapse:collapse}th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);text-align:left;padding:6px}
+td{padding:6px;border-top:1px solid var(--line);vertical-align:middle}td.n input{width:110px;text-align:right}
+tr.chg td{background:#FFF8E5}tr.off td{color:var(--tx2)}
+.area td{background:var(--card);font-weight:700;border-top:0}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.msg{color:var(--tx2)}.err{color:#C62828}.ok{color:#1A7F37}
+.ped{border-top:1px solid var(--line);padding:12px 0}.ped b{font-size:16px}
+[hidden]{display:none!important}
+</style></head><body>
+<h1>Administración de muebles</h1><p class="sub">Oficina Vasconcelos · precios, visibilidad y pedidos</p>
+<div id="login"><input id="k" type="password" placeholder="Clave" autocomplete="current-password"> <button class="btn" id="go">Entrar</button> <span class="msg err" id="lm"></span></div>
+<div id="app" hidden>
+<div class="tabs"><button class="tab" id="t1" aria-selected="true">Precios</button><button class="tab" id="t2" aria-selected="false">Pedidos</button></div>
+<div id="p1"><table><thead><tr><th>Pieza</th><th>Cant.</th><th>Tomadas</th><th style="text-align:right">Valor comercial</th><th style="text-align:right">Precio</th><th>Visible</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="bar"><span class="msg" id="sm"></span><span><button class="btn ghost" id="p35" title="Precio = 35% del valor comercial en las filas con valor cambiado">Recalcular precio al 35% del valor</button> <button class="btn" id="save" disabled>Guardar cambios</button></span></div></div>
+<div id="p2" hidden></div>
+</div>
+<script>
+const SB='https://ykspzuutknihzdotztjg.supabase.co',KEY='sb_publishable_edcNet92Vvs8i4CxDQwjQw_l7xrak-D';
+const $=id=>document.getElementById(id),mx=n=>'$'+Number(n).toLocaleString('es-MX');
+let clave='',rows=[],orig={};
+async function rpc(fn,b){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});if(!r.ok)throw new Error(r.status);return r.json()}
+$('go').onclick=async()=>{clave=$('k').value;$('lm').textContent='';try{const r=await rpc('muebles_admin_pedidos',{p_clave:clave});if(!r.ok){$('lm').textContent='Clave incorrecta';return}$('login').hidden=true;$('app').hidden=false;await load();ped(r.pedidos)}catch(e){$('lm').textContent='No pude conectar'}};
+$('k').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+function tab(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('t1').setAttribute('aria-selected',n===1);$('t2').setAttribute('aria-selected',n===2);if(n===2)loadPed()}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+async function load(){rows=await rpc('muebles_catalogo');rows.sort((a,b)=>a.id<b.id?-1:1);orig={};rows.forEach(r=>orig[r.id]={precio:r.precio,valor:r.valor,visible:r.visible});draw()}
+function draw(){const tb=$('tb');tb.textContent='';let last='';
+rows.forEach(r=>{if(r.area!==last){last=r.area;const a=document.createElement('tr');a.className='area';const c=document.createElement('td');c.colSpan=6;c.textContent=r.area;a.appendChild(c);tb.appendChild(a)}
+const tr=document.createElement('tr');tr.id='r-'+r.id;
+const n=document.createElement('td');n.textContent=r.nombre;
+const q=document.createElement('td');q.textContent=r.cantidad;
+const t=document.createElement('td');t.textContent=r.tomadas||'';
+const v=cell(r,'valor'),p=cell(r,'precio');
+const vi=document.createElement('td');const cb=document.createElement('input');cb.type='checkbox';cb.checked=r.visible;cb.onchange=()=>{r.visible=cb.checked;mark(r)};vi.appendChild(cb);
+tr.append(n,q,t,v,p,vi);tb.appendChild(tr);mark(r)})}
+function cell(r,f){const td=document.createElement('td');td.className='n';const i=document.createElement('input');i.type='number';i.min=0;i.step=50;i.value=r[f];i.oninput=()=>{r[f]=Math.max(0,parseInt(i.value||0,10));mark(r)};td.appendChild(i);return td}
+function mark(r){const o=orig[r.id];const ch=o.precio!==r.precio||o.valor!==r.valor||o.visible!==r.visible;const tr=$('r-'+r.id);tr.classList.toggle('chg',ch);tr.classList.toggle('off',!r.visible);upd()}
+function chg(){return rows.filter(r=>{const o=orig[r.id];return o.precio!==r.precio||o.valor!==r.valor||o.visible!==r.visible})}
+function upd(){const c=chg().length;$('save').disabled=!c;$('sm').textContent=c?c+' fila(s) con cambios sin guardar':'Sin cambios pendientes';}
+$('p35').onclick=()=>{rows.forEach(r=>{if(orig[r.id].valor!==r.valor){r.precio=Math.round(0.35*r.valor/50)*50}});draw()};
+$('save').onclick=async()=>{const o={};chg().forEach(r=>o[r.id]={precio:r.precio,valor:r.valor,visible:r.visible});$('save').disabled=true;$('sm').textContent='Guardando…';
+try{const r=await rpc('muebles_admin_set',{p_clave:clave,p_cambios:o});if(!r.ok)throw 0;await load();$('sm').innerHTML='<span class="ok">Guardado: '+r.actualizados+' pieza(s). Ya se ve en la página pública.</span>'}catch(e){$('sm').innerHTML='<span class="err">No se pudo guardar</span>';upd()}};
+async function loadPed(){const r=await rpc('muebles_admin_pedidos',{p_clave:clave});if(r.ok)ped(r.pedidos)}
+function ped(L){const d=$('p2');d.textContent='';if(!L.length){d.textContent='Aún no hay pedidos.';return}
+let gt=0;L.forEach(o=>{const t=o.items.reduce((s,i)=>s+i.cantidad*i.precio,0);gt+=t;const b=document.createElement('div');b.className='ped';
+const h=document.createElement('div');const bb=document.createElement('b');bb.textContent='#'+o.folio+' · '+o.nombre;h.append(bb,' · '+o.contacto+' · '+new Date(o.fecha).toLocaleString('es-MX')+' · ',mx(t));b.appendChild(h);
+const u=document.createElement('ul');o.items.forEach(i=>{const li=document.createElement('li');li.textContent=i.cantidad+' × '+i.nombre+' ('+i.area+') — '+mx(i.cantidad*i.precio);u.appendChild(li)});b.appendChild(u);d.appendChild(b)});
+const g=document.createElement('p');g.innerHTML='<b></b>';g.firstChild.textContent='Total pedidos: '+mx(gt)+' · '+L.length+' pedido(s)';d.prepend(g)}
+</script></body></html>
