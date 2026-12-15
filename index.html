@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muebles disponibles · Oficina Vasconcelos</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#fff;--card:#F5F5F7;--tx:#1D1D1F;--tx2:#6E6E73;--ac:#0066CC;--line:#D2D2D7;--ok:#1A7F37}
+@media (prefers-color-scheme:dark){:root{--bg:#1D1D1F;--card:#2A2A2D;--tx:#F5F5F7;--tx2:#A1A1A6;--ac:#4DA3FF;--line:#3A3A3D;--ok:#4CC26A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,system-ui,Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 120px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:32px;line-height:1.2;margin:8px 0 8px}
+.sub{color:var(--tx2);font-size:16px;margin:0 0 20px;max-width:640px}
+.who{display:grid;gap:8px;background:var(--card);border-radius:12px;padding:16px;margin-bottom:16px}
+.who label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);font-weight:700}
+.who input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);width:100%}
+.who small{color:var(--tx2);font-size:13px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tab{font:inherit;font-size:14px;font-weight:700;background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--tx2);cursor:pointer}
+.tab[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
+.status{font-size:13px;color:var(--tx2);margin:8px 0 0}
+section.area{margin-top:32px}
+section.area h2{font-size:20px;margin:0 0 12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+section.area h2 span{font-size:13px;font-weight:400;color:var(--tx2)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card.sel{outline:2px solid var(--ac)}
+.ph{aspect-ratio:4/3;background:#e5e5ea;display:flex;align-items:center;justify-content:center;color:var(--tx2);font-size:13px;padding:0;border:0;width:100%;cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.none{cursor:default}
+.body{padding:12px;display:grid;gap:8px;flex:1;align-content:start}
+.nm{font-weight:700;font-size:16px}
+.av{font-size:13px;color:var(--tx2)}
+.av b{color:var(--tx)}
+.av.out{color:var(--tx2)}
+.step{display:flex;align-items:center;gap:12px;margin-top:4px}
+.step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ac);font-size:20px;font-weight:700;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:24px;text-align:center;font-size:20px;font-weight:700}
+.tg{font:inherit;font-weight:700;font-size:14px;padding:10px 12px;border-radius:8px;border:1px solid var(--ac);background:var(--bg);color:var(--ac);cursor:pointer;width:100%}
+.tg[aria-pressed=true]{background:var(--ac);color:#fff}
+.tg:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line);color:var(--tx2)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .n{font-size:14px;color:var(--tx2)} .bar .n b{color:var(--tx);font-size:20px}
+.btn{font:inherit;font-weight:700;font-size:15px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 20px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:var(--card);color:var(--ac)}
+.msg{font-size:14px;margin-top:4px}
+.msg.ok{color:var(--ok)} .msg.err{color:#C62828}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.sumhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.lb.on{display:flex} .lb img{max-width:100%;max-height:100%;border-radius:8px}
+.lb button{position:absolute;top:12px;right:12px;font-size:28px;background:none;border:0;color:#fff;cursor:pointer}
+.pr{font-size:20px;font-weight:700;color:var(--tx)} .pr small{font-size:12px;font-weight:400;color:var(--tx2)}
+.cv{font-size:12px;color:var(--tx2)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:16px}}
+.sheet h3{margin:0 0 12px;font-size:20px}
+.sheet label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);font-weight:700;margin:12px 0 4px}
+.sheet input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);width:100%}
+.sheet ul{list-style:none;margin:8px 0;padding:0;font-size:14px}
+.sheet li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:12px 0}
+.row{display:flex;gap:8px;margin-top:12px}.row .btn{flex:1}
+.ok{background:var(--card);border-radius:12px;padding:16px;margin:16px 0}
+footer{margin-top:40px;font-size:12px;color:var(--tx2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Oficina Vasconcelos · Muebles disponibles</div>
+  <h1>Elige los muebles que quieras llevarte</h1>
+  <p class="sub">Marca las piezas y la cantidad por área. Cada pieza tiene un precio fijo: 35% de su valor comercial estimado. Lo que alguien ya eligió se descuenta de lo disponible en tiempo real.</p>
+
+   <p class="status" id="status">Conectando…</p>
+
+  <div id="elegir"></div>
+  <div id="ok" class="ok" hidden></div>
+
+  <footer>Precio = 35% del valor comercial estimado de una pieza nueva equivalente (referencias de Home Depot, Liverpool, Walmart y Mercado Libre México, dic 2026); los valores son estimaciones. Fuente de piezas y cantidades: inventario «Oficina Vasconcelos». Las piezas se entregan en el estado en que están. Para cambios en tu selección, contacta a quien te compartió esta página.</footer>
+</div>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div><div class="n">Elegidas · total: <b id="cnt">0</b></div><div class="msg" id="msg" role="status"></div></div>
+    <button class="btn" id="save" disabled>Revisar y enviar</button>
+  </div>
+</div>
+<div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <h3 id="mt">Confirma tu selección</h3>
+  <ul id="mlist"></ul>
+  <div class="tot"><span>Total</span><span id="mtot"></span></div>
+  <label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" maxlength="80" placeholder="Nombre y apellido">
+  <label for="contacto">WhatsApp o correo</label><input id="contacto" autocomplete="tel" maxlength="80" placeholder="Para coordinar la entrega">
+  <div class="msg" id="mmsg" role="status"></div>
+  <div class="row"><button class="btn ghost" id="mcancel" type="button">Volver</button><button class="btn" id="mok" type="button">Enviar selección</button></div>
+</div></div>
+<div class="lb" id="lb"><button id="lbx" aria-label="Cerrar">×</button><img id="lbi" alt=""></div>
+
+<script>
+const AREAS = [
+{
+"id": "cocina",
+"name": "Cocina",
+"items": [
+{
+"id": "i001",
+"n": "Sillas plegables",
+"q": 9,
+"p": [
+"p2_1"
+],
+"v": 900,
+"pr": 300
+},
+{
+"id": "i002",
+"n": "Mesa para 4 personas",
+"q": 1,
+"p": [
+"p2_1"
+],
+"v": 1000,
+"pr": 350
+},
+{
+"id": "i003",
+"n": "Mesa para 6 personas",
+"q": 1,
+"p": [
+"p2_1"
+],
+"v": 1500,
+"pr": 500
+},
+{
+"id": "i004",
+"n": "Refrigerador",
+"q": 1,
+"p": [
+"p2_2"
+],
+"v": 18000,
+"pr": 6300
+},
+{
+"id": "i005",
+"n": "Microondas",
+"q": 1,
+"p": [
+"p2_4"
+],
+"v": 2500,
+"pr": 900
+},
+{
+"id": "i006",
+"n": "Cafetera",
+"q": 1,
+"p": [
+"p2_3"
+],
+"v": 900,
+"pr": 300
+}
+]
+},
+{
+"id": "sala-artemio",
+"name": "Sala Dr. Artemio",
+"items": [
+{
+"id": "i007",
+"n": "TV LG",
+"q": 2,
+"p": [
+"p3_1"
+],
+"v": 9000,
+"pr": 3150
+},
+{
+"id": "i008",
+"n": "Equipo de videoconferencias",
+"q": 1,
+"p": [
+"p3_1"
+],
+"v": 35000,
+"pr": 12250
+},
+{
+"id": "i009",
+"n": "Mesa para 6 personas",
+"q": 1,
+"p": [
+"p3_2"
+],
+"v": 8000,
+"pr": 2800
+},
+{
+"id": "i010",
+"n": "Mesa redonda de vidrio",
+"q": 1,
+"p": [
+"p3_2"
+],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i011",
+"n": "Sillas grises",
+"q": 6,
+"p": [
+"p3_2"
+],
+"v": 14000,
+"pr": 4900
+},
+{
+"id": "i012",
+"n": "Sala de 3 piezas",
+"q": 1,
+"p": [
+"p3_3",
+"p3_4"
+],
+"v": 35000,
+"pr": 12250
+},
+{
+"id": "i013",
+"n": "Estante para botellas y copas",
+"q": 1,
+"p": [
+"p4_1"
+],
+"v": 12000,
+"pr": 4200
+},
+{
+"id": "i014",
+"n": "Cafetera",
+"q": 1,
+"p": [],
+"v": 900,
+"pr": 300
+},
+{
+"id": "i015",
+"n": "Mesa de madera",
+"q": 1,
+"p": [
+"p4_7"
+],
+"v": 8000,
+"pr": 2800
+}
+]
+},
+{
+"id": "oficina-fernando-gracia",
+"name": "Oficina Ing. Fernando Gracia",
+"items": [
+{
+"id": "i016",
+"n": "Sillas",
+"q": 2,
+"p": [
+"p6_1"
+],
+"v": 8000,
+"pr": 2800
+},
+{
+"id": "i017",
+"n": "Perchero",
+"q": 1,
+"p": [
+"p6_6"
+],
+"v": 1800,
+"pr": 650
+},
+{
+"id": "i018",
+"n": "Archivero",
+"q": 1,
+"p": [
+"p6_3"
+],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i019",
+"n": "Estante de madera",
+"q": 1,
+"p": [
+"p6_3"
+],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i020",
+"n": "Sillón para 2 personas",
+"q": 1,
+"p": [
+"p6_4"
+],
+"v": 9000,
+"pr": 3150
+},
+{
+"id": "i021",
+"n": "Escritorio de madera",
+"q": 1,
+"p": [
+"p6_9"
+],
+"v": 30000,
+"pr": 10500
+}
+]
+},
+{
+"id": "sala-grande",
+"name": "Sala grande de juntas",
+"items": [
+{
+"id": "i022",
+"n": "Sillones reclinables",
+"q": 10,
+"p": [
+"p7_4"
+],
+"v": 7000,
+"pr": 2450
+},
+{
+"id": "i023",
+"n": "Mesitas de madera",
+"q": 6,
+"p": [
+"p7_4"
+],
+"v": 3000,
+"pr": 1050
+},
+{
+"id": "i024",
+"n": "Mesas de centro con vidrio",
+"q": 2,
+"p": [
+"p7_1"
+],
+"v": 8000,
+"pr": 2800
+},
+{
+"id": "i025",
+"n": "Equipo de videoconferencias",
+"q": 1,
+"p": [
+"p7_3"
+],
+"v": 35000,
+"pr": 12250
+},
+{
+"id": "i026",
+"n": "TV Samsung",
+"q": 1,
+"p": [
+"p7_3"
+],
+"v": 12000,
+"pr": 4200
+},
+{
+"id": "i027",
+"n": "Proyector Epson",
+"q": 1,
+"p": [
+"p7_2"
+],
+"v": 13000,
+"pr": 4550
+},
+{
+"id": "i028",
+"n": "Cafetera",
+"q": 1,
+"p": [],
+"v": 900,
+"pr": 300
+}
+]
+},
+{
+"id": "estancia-bano",
+"name": "Estancia y baño de Sala grande",
+"items": [
+{
+"id": "i029",
+"n": "Silla morada",
+"q": 1,
+"p": [
+"p8_4"
+],
+"v": 5000,
+"pr": 1750
+},
+{
+"id": "i030",
+"n": "Mesita con vidrio",
+"q": 1,
+"p": [
+"p8_4"
+],
+"v": 3500,
+"pr": 1200
+}
+]
+},
+{
+"id": "sala-juntas",
+"name": "Sala de juntas",
+"items": [
+{
+"id": "i031",
+"n": "Sillas negras",
+"q": 6,
+"p": [
+"p9_1"
+],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i032",
+"n": "Mesa ovalada de madera",
+"q": 1,
+"p": [
+"p9_1"
+],
+"v": 30000,
+"pr": 10500
+},
+{
+"id": "i033",
+"n": "Equipo de videoconferencias",
+"q": 1,
+"p": [
+"p9_1"
+],
+"v": 35000,
+"pr": 12250
+},
+{
+"id": "i034",
+"n": "TV Samsung",
+"q": 1,
+"p": [
+"p9_1"
+],
+"v": 12000,
+"pr": 4200
+},
+{
+"id": "i035",
+"n": "Archivero",
+"q": 1,
+"p": [],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i036",
+"n": "Buró de madera",
+"q": 1,
+"p": [
+"p9_7"
+],
+"v": 18000,
+"pr": 6300
+}
+]
+},
+{
+"id": "pasillo-1",
+"name": "Pasillo (junto a Sala de juntas)",
+"items": [
+{
+"id": "i037",
+"n": "Sillón café",
+"q": 1,
+"p": [
+"p10_3"
+],
+"v": 15000,
+"pr": 5250
+},
+{
+"id": "i038",
+"n": "Equipo de videoconferencias",
+"q": 1,
+"p": [],
+"v": 35000,
+"pr": 12250
+},
+{
+"id": "i039",
+"n": "Mesita con vidrio",
+"q": 1,
+"p": [
+"p10_2"
+],
+"v": 3500,
+"pr": 1200
+}
+]
+},
+{
+"id": "contabilidad",
+"name": "Contabilidad y Fiscal",
+"items": [
+{
+"id": "i040",
+"n": "Escritorios grandes con cajones",
+"q": 2,
+"p": [
+"p11_7"
+],
+"v": 18000,
+"pr": 6300
+},
+{
+"id": "i041",
+"n": "Sillas",
+"q": 4,
+"p": [
+"p11_2"
+],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i042",
+"n": "Escritorio mediano",
+"q": 1,
+"p": [
+"p11_3"
+],
+"v": 8000,
+"pr": 2800
+},
+{
+"id": "i043",
+"n": "Pizarrón",
+"q": 1,
+"p": [
+"p11_6"
+],
+"v": 1500,
+"pr": 500
+},
+{
+"id": "i044",
+"n": "Archiveros de madera",
+"q": 2,
+"p": [],
+"v": 9000,
+"pr": 3150
+},
+{
+"id": "i045",
+"n": "Mesas de madera",
+"q": 2,
+"p": [
+"p11_5"
+],
+"v": 10000,
+"pr": 3500
+}
+]
+},
+{
+"id": "transportes",
+"name": "Transportes",
+"items": [
+{
+"id": "i046",
+"n": "Escritorios medianos",
+"q": 3,
+"p": [
+"p12_4",
+"p12_3"
+],
+"v": 8000,
+"pr": 2800
+},
+{
+"id": "i047",
+"n": "Sillas",
+"q": 5,
+"p": [
+"p12_4"
+],
+"v": 4500,
+"pr": 1600
+},
+{
+"id": "i048",
+"n": "Archivero de madera",
+"q": 1,
+"p": [],
+"v": 9000,
+"pr": 3150
+},
+{
+"id": "i049",
+"n": "Cajoneras elevadas",
+"q": 2,
+"p": [],
+"v": 4500,
+"pr": 1600
+},
+{
+"id": "i050",
+"n": "TV Sharp",
+"q": 1,
+"p": [
+"p12_1"
+],
+"v": 9000,
+"pr": 3150
+},
+{
+"id": "i051",
+"n": "Ventilador",
+"q": 1,
+"p": [
+"p12_2"
+],
+"v": 1800,
+"pr": 650
+},
+{
+"id": "i052",
+"n": "Pizarrones",
+"q": 3,
+"p": [
+"p12_5",
+"p12_6"
+],
+"v": 2500,
+"pr": 900
+}
+]
+},
+{
+"id": "pasillo-2",
+"name": "Pasillo (zona de vitrinas)",
+"items": [
+{
+"id": "i053",
+"n": "Silla roja",
+"q": 1,
+"p": [
+"p13_4"
+],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i054",
+"n": "Mesitas con vidrio",
+"q": 2,
+"p": [
+"p13_5"
+],
+"v": 3500,
+"pr": 1200
+},
+{
+"id": "i055",
+"n": "Sillón café",
+"q": 1,
+"p": [
+"p13_5"
+],
+"v": 15000,
+"pr": 5250
+}
+]
+},
+{
+"id": "area-central",
+"name": "Área central",
+"items": [
+{
+"id": "i056",
+"n": "Frigobar",
+"q": 1,
+"p": [
+"p14_1"
+],
+"v": 4500,
+"pr": 1600
+},
+{
+"id": "i057",
+"n": "Engargoladora",
+"q": 1,
+"p": [
+"p14_2"
+],
+"v": 3000,
+"pr": 1050
+},
+{
+"id": "i058",
+"n": "Abanicos",
+"q": 2,
+"p": [
+"p14_3"
+],
+"v": 1500,
+"pr": 500
+}
+]
+},
+{
+"id": "tesoreria",
+"name": "Tesorería y Capital Humano",
+"items": [
+{
+"id": "i059",
+"n": "Caja fuerte",
+"q": 1,
+"p": [
+"p15_4"
+],
+"v": 10000,
+"pr": 3500
+},
+{
+"id": "i060",
+"n": "Sillas (juego con mesita)",
+"q": 2,
+"p": [
+"p15_6"
+],
+"v": 4500,
+"pr": 1600
+},
+{
+"id": "i061",
+"n": "Mesita de madera",
+"q": 1,
+"p": [
+"p15_6"
+],
+"v": 2500,
+"pr": 900
+},
+{
+"id": "i062",
+"n": "Archiveros",
+"q": 4,
+"p": [
+"p15_5",
+"p15_7"
+],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i063",
+"n": "Escritorios",
+"q": 2,
+"p": [
+"p15_2",
+"p15_8"
+],
+"v": 9000,
+"pr": 3150
+},
+{
+"id": "i064",
+"n": "Sillas",
+"q": 4,
+"p": [
+"p15_8"
+],
+"v": 5000,
+"pr": 1750
+}
+]
+},
+{
+"id": "oficina-jorge",
+"name": "Oficina Ing. Jorge",
+"items": [
+{
+"id": "i065",
+"n": "Sillones",
+"q": 2,
+"p": [
+"p16_5"
+],
+"v": 9000,
+"pr": 3150
+},
+{
+"id": "i066",
+"n": "Sillas",
+"q": 2,
+"p": [
+"p16_3"
+],
+"v": 5000,
+"pr": 1750
+},
+{
+"id": "i067",
+"n": "Mesita redonda de madera",
+"q": 1,
+"p": [
+"p16_3"
+],
+"v": 8000,
+"pr": 2800
+},
+{
+"id": "i068",
+"n": "Archiveros",
+"q": 2,
+"p": [],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i069",
+"n": "Sillas (otras)",
+"q": 3,
+"p": [
+"p16_3"
+],
+"v": 5000,
+"pr": 1750
+}
+]
+},
+{
+"id": "contraloria",
+"name": "Contraloría",
+"items": [
+{
+"id": "i070",
+"n": "Mamparas para 4 personas",
+"q": 1,
+"p": [
+"p17_1"
+],
+"v": 40000,
+"pr": 14000
+},
+{
+"id": "i071",
+"n": "Sillas",
+"q": 7,
+"p": [
+"p17_3"
+],
+"v": 5000,
+"pr": 1750
+},
+{
+"id": "i072",
+"n": "Archiveros",
+"q": 7,
+"p": [
+"p17_5",
+"p17_2"
+],
+"v": 7000,
+"pr": 2450
+},
+{
+"id": "i073",
+"n": "Escritorio grande",
+"q": 1,
+"p": [
+"p17_3"
+],
+"v": 25000,
+"pr": 8750
+}
+]
+},
+{
+"id": "juridico",
+"name": "Jurídico",
+"items": [
+{
+"id": "i074",
+"n": "Scanner",
+"q": 1,
+"p": [
+"p18_1"
+],
+"v": 4500,
+"pr": 1600
+},
+{
+"id": "i075",
+"n": "Sillas",
+"q": 2,
+"p": [
+"p18_3"
+],
+"v": 5000,
+"pr": 1750
+},
+{
+"id": "i076",
+"n": "Archiveros",
+"q": 3,
+"p": [
+"p18_2",
+"p18_1"
+],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i077",
+"n": "Escritorio mediano",
+"q": 1,
+"p": [
+"p18_3"
+],
+"v": 9000,
+"pr": 3150
+}
+]
+},
+{
+"id": "recepcion",
+"name": "Recepción",
+"items": [
+{
+"id": "i078",
+"n": "Recepción (mostrador)",
+"q": 1,
+"p": [
+"p19_1"
+],
+"v": 20000,
+"pr": 7000
+},
+{
+"id": "i079",
+"n": "Silla",
+"q": 1,
+"p": [
+"p19_2"
+],
+"v": 5000,
+"pr": 1750
+},
+{
+"id": "i080",
+"n": "Sala de 4 asientos",
+"q": 1,
+"p": [
+"p19_2"
+],
+"v": 28000,
+"pr": 9800
+},
+{
+"id": "i081",
+"n": "Mesa de madera",
+"q": 1,
+"p": [
+"p19_2"
+],
+"v": 6000,
+"pr": 2100
+}
+]
+},
+{
+"id": "cuarto-maquinas",
+"name": "Cuarto de máquinas y otros",
+"items": [
+{
+"id": "i082",
+"n": "Conmutador",
+"q": 1,
+"p": [
+"p20_4"
+],
+"v": 15000,
+"pr": 5250
+},
+{
+"id": "i083",
+"n": "Servidores",
+"q": 1,
+"p": [
+"p20_3"
+],
+"v": 30000,
+"pr": 10500
+},
+{
+"id": "i084",
+"n": "Aspiradora",
+"q": 1,
+"p": [
+"p20_1"
+],
+"v": 6000,
+"pr": 2100
+},
+{
+"id": "i085",
+"n": "Abanico",
+"q": 1,
+"p": [
+"p20_1"
+],
+"v": 1800,
+"pr": 650
+},
+{
+"id": "i086",
+"n": "Impresora láser",
+"q": 1,
+"p": [
+"p20_2"
+],
+"v": 7000,
+"pr": 2450
+},
+{
+"id": "i087",
+"n": "Escáner y copiadora",
+"q": 1,
+"p": [
+"p20_2"
+],
+"v": 25000,
+"pr": 8750
+}
+]
+}
+];
+const SB='https://ykspzuutknihzdotztjg.supabase.co', KEY='sb_publishable_edcNet92Vvs8i4CxDQwjQw_l7xrak-D';
+const ITEMS={}; AREAS.forEach(a=>a.items.forEach(i=>{i.area=a.name;i.tomadas=0;ITEMS[i.id]=i}));
+const $=id=>document.getElementById(id);
+const mx=n=>'$'+n.toLocaleString('es-MX');
+let mine={}, live=false;
+async function rpc(fn,body){
+  const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  if(!r.ok)throw new Error(r.status); return r.json();
+}
+function avail(id){return Math.max(0,ITEMS[id].q-ITEMS[id].tomadas)}
+function total(){return Object.values(mine).reduce((a,b)=>a+b,0)}
+function money(){return Object.entries(mine).reduce((s,[id,q])=>s+q*ITEMS[id].pr,0)}
+function build(){
+  const root=$('elegir'); root.textContent='';
+  AREAS.forEach(a=>{
+    const s=document.createElement('section'); s.className='area';
+    const h=document.createElement('h2'); h.textContent=a.name;
+    const c=document.createElement('span'); c.id='ac-'+a.id; h.appendChild(c); s.appendChild(h);
+    const g=document.createElement('div'); g.className='grid';
+    a.items.forEach(it=>{
+      const card=document.createElement('div'); card.className='card'; card.id='c-'+it.id;
+      const ph=document.createElement('button'); ph.type='button';
+      if(it.p.length){ph.className='ph';const im=document.createElement('img');im.loading='lazy';im.alt=it.n;im.src='img/'+it.p[0]+'.jpg';ph.appendChild(im);ph.onclick=()=>openLb(it.p[0])}
+      else{ph.className='ph none';ph.disabled=true;ph.textContent='Sin foto'}
+      card.appendChild(ph);
+      const b=document.createElement('div'); b.className='body';
+      const nm=document.createElement('div'); nm.className='nm'; nm.textContent=it.n; b.appendChild(nm);
+      const pr=document.createElement('div'); pr.className='pr'; pr.append(mx(it.pr)); const sm=document.createElement('small'); sm.textContent=it.q>1?' c/u':''; pr.appendChild(sm); b.appendChild(pr);
+      const cv=document.createElement('div'); cv.className='cv'; cv.textContent='Valor comercial est. '+mx(it.v); b.appendChild(cv);
+      const av=document.createElement('div'); av.className='av'; av.id='av-'+it.id; b.appendChild(av);
+      const ctl=document.createElement('div'); ctl.id='ctl-'+it.id; b.appendChild(ctl);
+      card.appendChild(b); g.appendChild(card);
+    });
+    s.appendChild(g); root.appendChild(s);
+  });
+}
+function paint(){
+  AREAS.forEach(a=>{
+    let n=0;
+    a.items.forEach(it=>{
+      let av=avail(it.id); let m=mine[it.id]||0;
+      if(m>av){m=av;if(m)mine[it.id]=m;else delete mine[it.id]}
+      n+=m;
+      $('c-'+it.id).classList.toggle('sel',m>0);
+      const avEl=$('av-'+it.id); avEl.textContent='';
+      const b=document.createElement('b'); b.textContent=av; avEl.append('Disponibles: ',b,' de '+it.q);
+      avEl.className='av'+(av===0?' out':'');
+      const ctl=$('ctl-'+it.id); ctl.textContent='';
+      if(it.q===1){
+        const t=document.createElement('button'); t.className='tg'; t.type='button';
+        t.setAttribute('aria-pressed',m>0?'true':'false');
+        t.textContent=m>0?'✓ Elegido':(av===0?'Ya elegido por otra persona':'Lo quiero');
+        t.disabled=(av===0&&m===0);
+        t.onclick=()=>{if(m>0)delete mine[it.id];else mine[it.id]=1;paint()};
+        ctl.appendChild(t);
+      }else{
+        const st=document.createElement('div'); st.className='step';
+        const mi=document.createElement('button'); mi.type='button'; mi.textContent='−'; mi.setAttribute('aria-label','Quitar una');
+        const o=document.createElement('output'); o.textContent=m;
+        const pl=document.createElement('button'); pl.type='button'; pl.textContent='+'; pl.setAttribute('aria-label','Agregar una');
+        mi.disabled=m===0; pl.disabled=m>=av;
+        mi.onclick=()=>{if(m-1>0)mine[it.id]=m-1;else delete mine[it.id];paint()};
+        pl.onclick=()=>{mine[it.id]=m+1;paint()};
+        st.append(mi,o,pl); ctl.appendChild(st);
+      }
+    });
+    $('ac-'+a.id).textContent=n?n+' elegidas':'';
+  });
+  $('cnt').textContent=total()+' · '+mx(money());
+  $('save').disabled=!live||total()===0;
+}
+async function refresh(){
+  try{
+    const rows=await rpc('muebles_catalogo');
+    rows.forEach(r=>{if(ITEMS[r.id])ITEMS[r.id].tomadas=r.tomadas});
+    live=true; $('status').textContent='Disponibilidad en tiempo real.';
+  }catch(e){live=false;$('status').textContent='No pude conectar con la disponibilidad. Revisa tu conexión y recarga la página.'}
+  paint();
+}
+function openModal(){
+  const ul=$('mlist'); ul.textContent='';
+  Object.entries(mine).forEach(([id,q])=>{const it=ITEMS[id];const li=document.createElement('li');
+    const a=document.createElement('span');a.textContent=q+' × '+it.n+' ('+it.area+')';
+    const b=document.createElement('span');b.textContent=mx(q*it.pr);li.append(a,b);ul.appendChild(li)});
+  $('mtot').textContent=mx(money()); $('mmsg').textContent=''; $('mmsg').className='msg';
+  try{$('nombre').value=localStorage.getItem('mv-n')||'';$('contacto').value=localStorage.getItem('mv-c')||''}catch(e){}
+  $('modal').classList.add('on'); $('nombre').focus();
+}
+async function send(){
+  const n=$('nombre').value.trim(), c=$('contacto').value.trim(), m=$('mmsg');
+  if(n.length<2||c.length<5){m.className='msg err';m.textContent='Escribe tu nombre y un WhatsApp o correo.';return}
+  $('mok').disabled=true; m.className='msg'; m.textContent='Enviando…';
+  try{
+    const r=await rpc('muebles_reservar',{p_nombre:n,p_contacto:c,p_items:mine});
+    if(r.ok){
+      try{localStorage.setItem('mv-n',n);localStorage.setItem('mv-c',c)}catch(e){}
+      const sum=Object.entries(mine).map(([id,q])=>q+' × '+ITEMS[id].n).join(', '); const tot=money(), pz=total();
+      mine={}; $('modal').classList.remove('on'); await refresh();
+      const ok=$('ok'); ok.textContent=''; ok.hidden=false;
+      const h=document.createElement('strong'); h.textContent='Listo, '+n+'. Tu selección quedó registrada (folio '+r.folio+').';
+      const p=document.createElement('p'); p.textContent=pz+' piezas · '+mx(tot)+'. '+sum;
+      const p2=document.createElement('p'); p2.textContent='Te contactarán al número o correo que dejaste para coordinar pago y entrega. Toma captura de esta pantalla.';
+      ok.append(h,p,p2); window.scrollTo({top:0,behavior:'smooth'});
+    }else if(r.error==='agotado'){
+      await refresh(); m.className='msg err'; m.textContent='Alguien se adelantó con una o más piezas. Ajusté tu selección; revísala y envía de nuevo.';
+      $('modal').classList.remove('on');
+    }else{m.className='msg err';m.textContent='Revisa tus datos e intenta de nuevo.'}
+  }catch(e){m.className='msg err';m.textContent='No se pudo enviar. Intenta de nuevo.'}
+  $('mok').disabled=false;
+}
+function openLb(k){$('lbi').src='img/'+k+'.jpg';$('lb').classList.add('on')}
+$('lb').onclick=()=>$('lb').classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('lb').classList.remove('on');$('modal').classList.remove('on')}});
+$('save').onclick=openModal; $('mcancel').onclick=()=>$('modal').classList.remove('on'); $('mok').onclick=send;
+build(); paint(); refresh(); setInterval(()=>{if(!$('modal').classList.contains('on'))refresh()},30000);
+</script>
+</body>
+</html>
