@@ -10,10 +10,12 @@ input,button{font:inherit}input[type=password],input[type=number]{border:1px sol
 .btn:disabled{opacity:.4}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0}.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font-weight:700;color:var(--tx2);cursor:pointer}.tab[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
 table{width:100%;border-collapse:collapse}th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);text-align:left;padding:6px}
-td{padding:6px;border-top:1px solid var(--line);vertical-align:middle}td.n input{width:110px;text-align:right}
+td{padding:6px;border-top:1px solid var(--line);vertical-align:middle}td.n input{width:90px;text-align:right}
 tr.chg td{background:#FFF8E5}tr.off td{color:var(--tx2)}
 .area td{background:var(--card);font-weight:700;border-top:0}
 .bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.th{width:56px;height:42px;object-fit:cover;border-radius:6px;background:#e5e5ea;cursor:zoom-in;flex:none}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}#lb img{max-width:100%;max-height:100%;border-radius:8px}
 .msg{color:var(--tx2)}.err{color:#C62828}.ok{color:#1A7F37}
 .ped{border-top:1px solid var(--line);padding:12px 0}.ped b{font-size:16px}
 [hidden]{display:none!important}
@@ -26,8 +28,10 @@ tr.chg td{background:#FFF8E5}tr.off td{color:var(--tx2)}
 <div class="bar"><span class="msg" id="sm"></span><span><button class="btn ghost" id="p35" title="Precio = 35% del valor comercial en las filas con valor cambiado">Recalcular precio al 35% del valor</button> <button class="btn" id="save" disabled>Guardar cambios</button></span></div></div>
 <div id="p2" hidden></div>
 </div>
+<div id="lb" hidden onclick="this.hidden=true"><img id="lbi" alt=""></div>
 <script>
 const SB='https://ykspzuutknihzdotztjg.supabase.co',KEY='sb_publishable_edcNet92Vvs8i4CxDQwjQw_l7xrak-D';
+const PH={"i001": "p2_1", "i002": "p2_1", "i003": "p2_1", "i004": "p2_2", "i005": "p2_4", "i006": "p2_3", "i007": "p3_1", "i008": "p3_1", "i009": "p3_2", "i010": "p3_2", "i011": "p3_2", "i012": "p3_3", "i013": "p4_1", "i015": "p4_7", "i016": "p6_1", "i017": "p6_6", "i018": "p6_3", "i019": "p6_3", "i020": "p6_4", "i021": "p6_9", "i022": "p7_4", "i023": "p7_4", "i024": "p7_1", "i025": "p7_3", "i026": "p7_3", "i027": "p7_2", "i029": "p8_4", "i030": "p8_4", "i031": "p9_1", "i032": "p9_1", "i033": "p9_1", "i034": "p9_1", "i036": "p9_7", "i037": "p10_3", "i039": "p10_2", "i040": "p11_7", "i041": "p11_2", "i042": "p11_3", "i043": "p11_6", "i045": "p11_5", "i046": "p12_4", "i047": "p12_4", "i050": "p12_1", "i051": "p12_2", "i052": "p12_5", "i053": "p13_4", "i054": "p13_5", "i055": "p13_5", "i056": "p14_1", "i057": "p14_2", "i058": "p14_3", "i059": "p15_4", "i060": "p15_6", "i061": "p15_6", "i062": "p15_5", "i063": "p15_2", "i064": "p15_8", "i065": "p16_5", "i066": "p16_3", "i067": "p16_3", "i069": "p16_3", "i070": "p17_1", "i071": "p17_3", "i072": "p17_5", "i073": "p17_3", "i074": "p18_1", "i075": "p18_3", "i076": "p18_2", "i077": "p18_3", "i078": "p19_1", "i079": "p19_2", "i080": "p19_2", "i081": "p19_2", "i082": "p20_4", "i083": "p20_3", "i084": "p20_1", "i085": "p20_1", "i086": "p20_2", "i087": "p20_2"};
 const $=id=>document.getElementById(id),mx=n=>'$'+Number(n).toLocaleString('es-MX');
 let clave='',rows=[],orig={};
 async function rpc(fn,b){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});if(!r.ok)throw new Error(r.status);return r.json()}
@@ -39,7 +43,7 @@ async function load(){rows=await rpc('muebles_catalogo');rows.sort((a,b)=>a.id<b
 function draw(){const tb=$('tb');tb.textContent='';let last='';
 rows.forEach(r=>{if(r.area!==last){last=r.area;const a=document.createElement('tr');a.className='area';const c=document.createElement('td');c.colSpan=6;c.textContent=r.area;a.appendChild(c);tb.appendChild(a)}
 const tr=document.createElement('tr');tr.id='r-'+r.id;
-const n=document.createElement('td');n.textContent=r.nombre;
+const n=document.createElement('td');n.style.cssText='display:flex;gap:10px;align-items:center';const ph=document.createElement('img');ph.className='th';if(PH[r.id]){ph.src='img/'+PH[r.id]+'.jpg';ph.loading='lazy';ph.onclick=()=>{$('lbi').src=ph.src;$('lb').hidden=false}}else ph.style.visibility='hidden';const nt=document.createElement('span');nt.textContent=r.nombre;n.append(ph,nt);
 const q=document.createElement('td');q.textContent=r.cantidad;
 const t=document.createElement('td');t.textContent=r.tomadas||'';
 const v=cell(r,'valor'),p=cell(r,'precio');
