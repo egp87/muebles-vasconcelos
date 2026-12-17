@@ -82,7 +82,7 @@ footer{margin-top:40px;font-size:12px;color:var(--tx2)}
 <div class="wrap">
   <div class="eyebrow">Oficina Vasconcelos · Muebles disponibles</div>
   <h1>Elige los muebles que quieras llevarte</h1>
-  <p class="sub">Marca las piezas y la cantidad por área. Cada pieza tiene un precio fijo: 35% de su valor comercial estimado. Lo que alguien ya eligió se descuenta de lo disponible en tiempo real.</p>
+  <p class="sub">Marca las piezas y la cantidad por área. Cada pieza tiene un precio fijo: 35% de su valor comercial estimado. Varias personas pueden marcar la misma pieza; si hay más de un interesado, nos ponemos de acuerdo.</p>
 
    <p class="status" id="status">Conectando…</p>
 
@@ -120,7 +120,7 @@ async function rpc(fn,body){
   const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
   if(!r.ok)throw new Error(r.status); return r.json();
 }
-function avail(id){return Math.max(0,ITEMS[id].q-ITEMS[id].tomadas)}
+function avail(id){return ITEMS[id].q}
 function total(){return Object.values(mine).reduce((a,b)=>a+b,0)}
 function money(){return Object.entries(mine).reduce((s,[id,q])=>s+q*ITEMS[id].pr,0)}
 function build(){
@@ -160,13 +160,13 @@ function paint(){
       n+=m;
       $('c-'+it.id).classList.toggle('sel',m>0);
       const avEl=$('av-'+it.id); avEl.textContent='';
-      const b=document.createElement('b'); b.textContent=av; avEl.append('Disponibles: ',b,' de '+it.q);
+      const b=document.createElement('b'); b.textContent=av; avEl.append('Cantidad: ',b);
       avEl.className='av'+(av===0?' out':'');
       const ctl=$('ctl-'+it.id); ctl.textContent='';
       if(it.q===1){
         const t=document.createElement('button'); t.className='tg'; t.type='button';
         t.setAttribute('aria-pressed',m>0?'true':'false');
-        t.textContent=m>0?'✓ Elegido':(av===0?'Ya elegido por otra persona':'Lo quiero');
+        t.textContent=m>0?'✓ Elegido':(av===0?'Lo quiero':'Lo quiero');
         t.disabled=(av===0&&m===0);
         t.onclick=()=>{if(m>0)delete mine[it.id];else mine[it.id]=1;paint()};
         ctl.appendChild(t);

@@ -11,6 +11,7 @@ input,button{font:inherit}input[type=password],input[type=number]{border:1px sol
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0}.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font-weight:700;color:var(--tx2);cursor:pointer}.tab[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
 table{width:100%;border-collapse:collapse}th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);text-align:left;padding:6px}
 td{padding:6px;border-top:1px solid var(--line);vertical-align:middle}td.n input{width:90px;text-align:right}
+tr.multi td{background:#FDECEA}
 tr.chg td{background:#FFF8E5}tr.off td{color:var(--tx2)}
 .area td{background:var(--card);font-weight:700;border-top:0}
 .bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -24,7 +25,7 @@ tr.chg td{background:#FFF8E5}tr.off td{color:var(--tx2)}
 <div id="login"><input id="k" type="password" placeholder="Clave" autocomplete="current-password"> <button class="btn" id="go">Entrar</button> <span class="msg err" id="lm"></span></div>
 <div id="app" hidden>
 <div class="tabs"><button class="tab" id="t1" aria-selected="true">Precios</button><button class="tab" id="t2" aria-selected="false">Pedidos</button></div>
-<div id="p1"><table><thead><tr><th>Pieza</th><th>Cant.</th><th>Tomadas</th><th style="text-align:right">Valor comercial</th><th style="text-align:right">Precio</th><th>Visible</th></tr></thead><tbody id="tb"></tbody></table>
+<div id="p1"><table><thead><tr><th>Pieza</th><th>Cant.</th><th>Interesados</th><th style="text-align:right">Valor comercial</th><th style="text-align:right">Precio</th><th>Visible</th></tr></thead><tbody id="tb"></tbody></table>
 <div class="bar"><span class="msg" id="sm"></span><span><button class="btn ghost" id="p35" title="Precio = 35% del valor comercial en las filas con valor cambiado">Recalcular precio al 35% del valor</button> <button class="btn" id="save" disabled>Guardar cambios</button></span></div></div>
 <div id="p2" hidden></div>
 </div>
@@ -50,7 +51,7 @@ const v=cell(r,'valor'),p=cell(r,'precio');
 const vi=document.createElement('td');const cb=document.createElement('input');cb.type='checkbox';cb.checked=r.visible;cb.onchange=()=>{r.visible=cb.checked;mark(r)};vi.appendChild(cb);
 tr.append(n,q,t,v,p,vi);tb.appendChild(tr);mark(r)})}
 function cell(r,f){const td=document.createElement('td');td.className='n';const i=document.createElement('input');i.type='number';i.min=0;i.step=50;i.value=r[f];i.oninput=()=>{r[f]=Math.max(0,parseInt(i.value||0,10));mark(r)};td.appendChild(i);return td}
-function mark(r){const o=orig[r.id];const ch=o.precio!==r.precio||o.valor!==r.valor||o.visible!==r.visible;const tr=$('r-'+r.id);tr.classList.toggle('chg',ch);tr.classList.toggle('off',!r.visible);upd()}
+function mark(r){const o=orig[r.id];const ch=o.precio!==r.precio||o.valor!==r.valor||o.visible!==r.visible;const tr=$('r-'+r.id);tr.classList.toggle('multi',r.tomadas>1&&!ch);tr.classList.toggle('chg',ch);tr.classList.toggle('off',!r.visible);upd()}
 function chg(){return rows.filter(r=>{const o=orig[r.id];return o.precio!==r.precio||o.valor!==r.valor||o.visible!==r.visible})}
 function upd(){const c=chg().length;$('save').disabled=!c;$('sm').textContent=c?c+' fila(s) con cambios sin guardar':'Sin cambios pendientes';}
 $('p35').onclick=()=>{rows.forEach(r=>{if(orig[r.id].valor!==r.valor){r.precio=Math.round(0.35*r.valor/50)*50}});draw()};
