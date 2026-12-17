@@ -107,6 +107,13 @@ footer{margin-top:40px;font-size:12px;color:var(--tx2)}
   <div class="msg" id="mmsg" role="status"></div>
   <div class="row"><button class="btn ghost" id="mcancel" type="button">Volver</button><button class="btn" id="mok" type="button">Enviar selección</button></div>
 </div></div>
+<div class="modal" id="rec" role="dialog" aria-modal="true"><div class="sheet" style="text-align:center">
+  <div style="font-size:56px;line-height:1;color:#1A7F37">✓</div>
+  <h2 style="margin:8px 0 4px">¡Recibido!</h2>
+  <p id="rec1" style="margin:0 0 8px"></p><p id="rec2" style="color:var(--tx2);margin:0 0 12px"></p>
+  <p style="margin:0 0 16px">Ya quedó registrado, <b>no necesitas enviarlo otra vez</b>. Te contactarán para coordinar. Toma captura de esta pantalla.</p>
+  <div class="row"><button class="btn" id="recx" type="button">Entendido</button></div>
+</div></div>
 <div class="lb" id="lb"><button id="lbx" aria-label="Cerrar">×</button><img id="lbi" alt=""></div>
 
 <script>
@@ -213,6 +220,7 @@ async function send(){
       try{localStorage.setItem('mv-n',n);localStorage.setItem('mv-c',c)}catch(e){}
       const sum=Object.entries(mine).map(([id,q])=>q+' × '+ITEMS[id].n).join(', '); const tot=money(), pz=total();
       mine={}; $('modal').classList.remove('on'); await refresh();
+      $('rec1').textContent='Folio '+r.folio+' · '+pz+' piezas · '+mx(tot); $('rec2').textContent=sum; $('rec').classList.add('on'); $('recx').onclick=()=>$('rec').classList.remove('on');
       const ok=$('ok'); ok.textContent=''; ok.hidden=false;
       const h=document.createElement('strong'); h.textContent='Listo, '+n+'. Tu selección quedó registrada (folio '+r.folio+').';
       const p=document.createElement('p'); p.textContent=pz+' piezas · '+mx(tot)+'. '+sum;
