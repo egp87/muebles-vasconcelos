@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin ofertas · Muebles Vasconcelos</title>
+<style>
+:root{--ac:#0066CC;--tx:#1D1D1F;--tx2:#6E6E73;--card:#F5F5F7;--line:#D2D2D7;--bg:#fff}
+*{box-sizing:border-box}body{font:16px/1.4 Arial,system-ui,sans-serif;color:var(--tx);background:var(--bg);margin:0;padding:16px;max-width:1000px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:26px;line-height:1.2;margin:4px 0 8px}.sub{color:var(--tx2);margin:0 0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;background:#e5e5ea;width:100%;display:block;object-fit:cover;cursor:zoom-in}
+.body{padding:12px;display:grid;gap:8px}
+.nm{font-weight:700;font-size:18px}.ar{color:var(--tx2);font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}.kv b{font-size:16px}
+input{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;background:#fff}
+label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);font-weight:700;margin:8px 0 4px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%}.btn.ghost{background:none;color:var(--ac);border:1px solid var(--ac)}.btn:disabled{opacity:.4}
+.msg{color:var(--tx2);font-size:14px;min-height:18px}.err{color:#C62828}.ok{color:#1A7F37}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:20px 16px 28px;max-height:92vh;overflow:auto}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:16px}}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px}
+[hidden]{display:none!important}
+
+.it{border-top:1px solid var(--line);padding:12px 0}.it h3{margin:0 0 2px;font-size:18px}
+table{width:100%;border-collapse:collapse;margin-top:6px}td{padding:6px;border-top:1px solid var(--line);font-size:14px}tr.win td{background:#E8F5EC;font-weight:700}
+.th{width:64px;height:48px;object-fit:cover;border-radius:6px;float:left;margin-right:10px;cursor:zoom-in}
+</style></head><body>
+<div class="eyebrow">Admin</div><h1>Ofertas por piezas con varios interesados</h1>
+<div id="login"><input id="k" type="password" placeholder="Clave" style="max-width:260px"> <button class="btn" id="go" style="width:auto">Entrar</button> <span class="msg err" id="lm"></span></div>
+<div id="app" hidden><p class="msg" id="st"></p><p><button class="btn ghost" id="cl" style="width:auto"></button></p><div id="l"></div></div>
+<div class="lb" id="lb"><img id="lbi" alt=""></div>
+<script>
+const SB='https://ykspzuutknihzdotztjg.supabase.co',KEY='sb_publishable_edcNet92Vvs8i4CxDQwjQw_l7xrak-D';
+const PH={"i001": "p2_1", "i002": "p2_1", "i003": "p2_1", "i004": "p2_2", "i005": "p2_4", "i006": "p2_3", "i007": "p3_1", "i008": "p3_1", "i009": "p3_2", "i010": "p3_2", "i011": "p3_2", "i012": "p3_3", "i013": "p4_1", "i015": "p4_7", "i016": "p6_1", "i017": "p6_6", "i018": "p6_3", "i019": "p6_3", "i020": "p6_4", "i021": "p6_9", "i022": "p7_4", "i023": "p7_4", "i024": "p7_1", "i025": "p7_3", "i026": "p7_3", "i027": "p7_2", "i029": "p8_4", "i030": "p8_4", "i031": "p9_1", "i032": "p9_1", "i033": "p9_1", "i034": "p9_1", "i036": "p9_7", "i037": "p10_3", "i039": "p10_2", "i040": "p11_7", "i041": "p11_2", "i042": "p11_3", "i043": "p11_6", "i045": "p11_5", "i046": "p12_4", "i047": "p12_4", "i050": "p12_1", "i051": "p12_2", "i052": "p12_5", "i053": "p13_4", "i054": "p13_5", "i055": "p13_5", "i056": "p14_1", "i057": "p14_2", "i058": "p14_3", "i059": "p15_4", "i060": "p15_6", "i061": "p15_6", "i062": "p15_5", "i063": "p15_2", "i064": "p15_8", "i065": "p16_5", "i066": "p16_3", "i067": "p16_3", "i069": "p16_3", "i070": "p17_1", "i071": "p17_3", "i072": "p17_5", "i073": "p17_3", "i074": "p18_1", "i075": "p18_3", "i076": "p18_2", "i077": "p18_3", "i078": "p19_1", "i079": "p19_2", "i080": "p19_2", "i081": "p19_2", "i082": "p20_4", "i083": "p20_3", "i084": "p20_1", "i085": "p20_1", "i086": "p20_2", "i087": "p20_2"};
+const $=id=>document.getElementById(id),mx=n=>'$'+Number(n).toLocaleString('es-MX');
+async function rpc(fn,b){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});if(!r.ok)throw new Error(r.status);return r.json()}
+let clave='',cerr=false;
+$('lb').onclick=()=>$('lb').classList.remove('on');
+$('go').onclick=async()=>{clave=$('k').value;$('lm').textContent='';try{const r=await rpc('subasta_admin',{p_clave:clave});if(!r.ok){$('lm').textContent='Clave incorrecta';return}$('login').hidden=true;$('app').hidden=false;draw(r)}catch(e){$('lm').textContent='No pude conectar'}};
+$('k').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+async function reload(){const r=await rpc('subasta_admin',{p_clave:clave});if(r.ok)draw(r)}
+$('cl').onclick=async()=>{await rpc('subasta_admin_cerrar',{p_clave:clave,p_cerrada:!cerr});reload()};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function draw(r){cerr=r.cerrada;$('cl').textContent=cerr?'Reabrir ofertas':'Cerrar ofertas';$('st').textContent=cerr?'Las ofertas están CERRADAS.':'Las ofertas están abiertas.';
+const L=$('l');L.textContent='';
+r.items.forEach(it=>{const d=el('div','it');
+ if(PH[it.id]){const im=el('img','th');im.src='img/'+PH[it.id]+'.jpg';im.onclick=()=>{$('lbi').src=im.src;$('lb').classList.add('on')};d.appendChild(im)}
+ d.appendChild(el('h3','',it.nombre+(it.cantidad>1?' ('+it.cantidad+' piezas)':'')));
+ d.appendChild(el('div','msg',it.area+' · '+it.interesados+' interesados · referencia '+mx(it.ref)+' · '+it.ofertas.length+' oferta(s)'));
+ if(it.ofertas.length){const t=document.createElement('table');it.ofertas.forEach((o,i)=>{const tr=document.createElement('tr');if(i===0)tr.className='win';
+  [(i===0?'★ ':'')+o.nombre,o.contacto,mx(o.monto),new Date(o.fecha).toLocaleString('es-MX')].forEach((x,j)=>{const td=document.createElement('td');td.textContent=x;if(j===2)td.style.textAlign='right';tr.appendChild(td)});t.appendChild(tr)});d.appendChild(t)}
+ else d.appendChild(el('div','msg','Sin ofertas todavía.'));
+ L.appendChild(d)})}
+</script></body></html>

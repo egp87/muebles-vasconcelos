@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Piezas con varios interesados · Oficina Vasconcelos</title>
+<style>
+:root{--ac:#0066CC;--tx:#1D1D1F;--tx2:#6E6E73;--card:#F5F5F7;--line:#D2D2D7;--bg:#fff}
+*{box-sizing:border-box}body{font:16px/1.4 Arial,system-ui,sans-serif;color:var(--tx);background:var(--bg);margin:0;padding:16px;max-width:1000px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);font-weight:700}
+h1{font-size:26px;line-height:1.2;margin:4px 0 8px}.sub{color:var(--tx2);margin:0 0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;background:#e5e5ea;width:100%;display:block;object-fit:cover;cursor:zoom-in}
+.body{padding:12px;display:grid;gap:8px}
+.nm{font-weight:700;font-size:18px}.ar{color:var(--tx2);font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}.kv b{font-size:16px}
+input{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;background:#fff}
+label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);font-weight:700;margin:8px 0 4px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%}.btn.ghost{background:none;color:var(--ac);border:1px solid var(--ac)}.btn:disabled{opacity:.4}
+.msg{color:var(--tx2);font-size:14px;min-height:18px}.err{color:#C62828}.ok{color:#1A7F37}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:20px 16px 28px;max-height:92vh;overflow:auto}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:16px}}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="eyebrow">Oficina Vasconcelos · Piezas con varios interesados</div>
+<h1>Ofrece lo que estás dispuesto a pagar</h1>
+<p class="sub">Estas piezas las pidieron dos o más personas. Anota tu nombre y cuánto ofreces. <b>Quien ofrezca más, se la lleva.</b> Las ofertas son privadas: nadie ve lo que ofrecen los demás. Puedes ofrecer en una o varias piezas. Cada oferta es por la pieza o el lote completo, como aparece.</p>
+<div id="cerrada" class="msg err" hidden>Las ofertas ya están cerradas.</div>
+<div id="status" class="msg"></div>
+<div class="grid" id="g"></div>
+<div class="modal" id="m"><div class="sheet">
+  <h2 id="mt" style="margin:0 0 4px;font-size:20px"></h2><div id="ms" class="msg"></div>
+  <label for="n">Tu nombre</label><input id="n" autocomplete="name" maxlength="80" placeholder="Nombre y apellido">
+  <label for="c">WhatsApp o correo</label><input id="c" autocomplete="tel" maxlength="80" placeholder="Para avisarte si ganas">
+  <label for="v">Tu oferta (pesos)</label><input id="v" inputmode="numeric" placeholder="Ej. 3000">
+  <div class="msg" id="mm" role="status"></div>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="mc" type="button">Volver</button><button class="btn" id="mo" type="button">Enviar oferta</button></div>
+</div></div>
+<div class="modal" id="rec"><div class="sheet" style="text-align:center">
+  <div style="font-size:56px;line-height:1;color:#1A7F37">✓</div><h2 style="margin:8px 0 4px">¡Recibido!</h2>
+  <p id="r1" style="margin:0 0 8px"></p><p style="margin:0 0 16px">Tu oferta ya quedó registrada, <b>no necesitas enviarla otra vez</b>. Si ofreces más tarde otra cantidad, cuenta la más alta. Te avisaremos si ganas.</p>
+  <button class="btn" id="rx" type="button">Entendido</button>
+</div></div>
+<div class="lb" id="lb"><img id="lbi" alt=""></div>
+<script>
+const SB='https://ykspzuutknihzdotztjg.supabase.co',KEY='sb_publishable_edcNet92Vvs8i4CxDQwjQw_l7xrak-D';
+const PH={"i001": "p2_1", "i002": "p2_1", "i003": "p2_1", "i004": "p2_2", "i005": "p2_4", "i006": "p2_3", "i007": "p3_1", "i008": "p3_1", "i009": "p3_2", "i010": "p3_2", "i011": "p3_2", "i012": "p3_3", "i013": "p4_1", "i015": "p4_7", "i016": "p6_1", "i017": "p6_6", "i018": "p6_3", "i019": "p6_3", "i020": "p6_4", "i021": "p6_9", "i022": "p7_4", "i023": "p7_4", "i024": "p7_1", "i025": "p7_3", "i026": "p7_3", "i027": "p7_2", "i029": "p8_4", "i030": "p8_4", "i031": "p9_1", "i032": "p9_1", "i033": "p9_1", "i034": "p9_1", "i036": "p9_7", "i037": "p10_3", "i039": "p10_2", "i040": "p11_7", "i041": "p11_2", "i042": "p11_3", "i043": "p11_6", "i045": "p11_5", "i046": "p12_4", "i047": "p12_4", "i050": "p12_1", "i051": "p12_2", "i052": "p12_5", "i053": "p13_4", "i054": "p13_5", "i055": "p13_5", "i056": "p14_1", "i057": "p14_2", "i058": "p14_3", "i059": "p15_4", "i060": "p15_6", "i061": "p15_6", "i062": "p15_5", "i063": "p15_2", "i064": "p15_8", "i065": "p16_5", "i066": "p16_3", "i067": "p16_3", "i069": "p16_3", "i070": "p17_1", "i071": "p17_3", "i072": "p17_5", "i073": "p17_3", "i074": "p18_1", "i075": "p18_3", "i076": "p18_2", "i077": "p18_3", "i078": "p19_1", "i079": "p19_2", "i080": "p19_2", "i081": "p19_2", "i082": "p20_4", "i083": "p20_3", "i084": "p20_1", "i085": "p20_1", "i086": "p20_2", "i087": "p20_2"};
+const $=id=>document.getElementById(id),mx=n=>'$'+Number(n).toLocaleString('es-MX');
+async function rpc(fn,b){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});if(!r.ok)throw new Error(r.status);return r.json()}
+let ITEMS=[],cur=null,cerrada=false;
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function kv(a,b){const d=el('div','kv');d.append(el('span','',a));d.appendChild(el('b','',b));return d}
+function draw(){const g=$('g');g.textContent='';
+ITEMS.forEach(it=>{const c=el('div','card');
+ if(PH[it.id]){const im=el('img','ph');im.src='img/'+PH[it.id]+'.jpg';im.alt=it.nombre;im.loading='lazy';im.onclick=()=>{$('lbi').src=im.src;$('lb').classList.add('on')};c.appendChild(im)}else c.appendChild(el('div','ph','Sin foto'));
+ const b=el('div','body');b.appendChild(el('div','nm',it.nombre+(it.cantidad>1?' ('+it.cantidad+' piezas)':'')));b.appendChild(el('div','ar',it.area));
+ b.appendChild(kv('Interesados',it.interesados));b.appendChild(kv(it.cantidad>1?'Valor de referencia (lote completo)':'Valor de referencia',mx(it.ref)));
+ const bt=el('button','btn','Hacer mi oferta');bt.type='button';bt.disabled=cerrada;bt.onclick=()=>open(it);b.appendChild(bt);
+ c.appendChild(b);g.appendChild(c)})}
+function open(it){cur=it;$('mt').textContent=it.nombre+(it.cantidad>1?' ('+it.cantidad+' piezas, lote completo)':'');$('ms').textContent='Valor de referencia: '+mx(it.ref);$('mm').textContent='';$('mm').className='msg';
+ try{$('n').value=localStorage.getItem('sb-n')||'';$('c').value=localStorage.getItem('sb-c')||''}catch(e){}$('v').value='';$('m').classList.add('on')}
+$('mc').onclick=()=>$('m').classList.remove('on');$('rx').onclick=()=>$('rec').classList.remove('on');$('lb').onclick=()=>$('lb').classList.remove('on');
+$('mo').onclick=async()=>{const n=$('n').value.trim(),c=$('c').value.trim(),v=parseInt(($('v').value||'').replace(/[^0-9]/g,''),10),m=$('mm');
+ if(n.length<2||c.length<5){m.className='msg err';m.textContent='Escribe tu nombre y un WhatsApp o correo.';return}
+ if(!v||v<=0){m.className='msg err';m.textContent='Escribe cuánto ofreces, en pesos.';return}
+ $('mo').disabled=true;m.className='msg';m.textContent='Enviando…';
+ try{const r=await rpc('subasta_ofertar',{p_nombre:n,p_contacto:c,p_item:cur.id,p_monto:v});
+  if(r.ok){try{localStorage.setItem('sb-n',n);localStorage.setItem('sb-c',c)}catch(e){}$('m').classList.remove('on');$('r1').textContent=cur.nombre+' · tu oferta: '+mx(v)+' · folio '+r.folio;$('rec').classList.add('on');load()}
+  else if(r.error==='cerrada'){m.className='msg err';m.textContent='Las ofertas ya están cerradas.';load()}
+  else{m.className='msg err';m.textContent='Revisa tus datos e intenta de nuevo.'}}catch(e){m.className='msg err';m.textContent='No se pudo enviar. Intenta de nuevo.'}
+ $('mo').disabled=false};
+async function load(){try{const r=await rpc('subasta_catalogo');ITEMS=r.items;cerrada=r.cerrada;$('cerrada').hidden=!cerrada;$('status').textContent=ITEMS.length+' piezas con varios interesados.';draw()}catch(e){$('status').textContent='No pude cargar las piezas. Recarga la página.'}}
+load();
+</script></body></html>
