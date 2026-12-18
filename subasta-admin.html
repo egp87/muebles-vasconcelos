@@ -28,7 +28,7 @@ table{width:100%;border-collapse:collapse;margin-top:6px}td{padding:6px;border-t
 </style></head><body>
 <div class="eyebrow">Admin</div><h1>Ofertas por piezas con varios interesados</h1>
 <div id="login"><input id="k" type="password" placeholder="Clave" style="max-width:260px"> <button class="btn" id="go" style="width:auto">Entrar</button> <span class="msg err" id="lm"></span></div>
-<div id="app" hidden><p class="msg" id="st"></p><p><button class="btn ghost" id="cl" style="width:auto"></button></p><div id="l"></div></div>
+<div id="app" hidden><p class="msg" id="st"></p><p><button class="btn ghost" id="cl" style="width:auto"></button></p><h2 style="font-size:20px">Ligas personales</h2><div id="lk"></div><h2 style="font-size:20px">Ofertas por pieza</h2><div id="l"></div></div>
 <div class="lb" id="lb"><img id="lbi" alt=""></div>
 <script>
 const SB='https://ykspzuutknihzdotztjg.supabase.co',KEY='sb_publishable_edcNet92Vvs8i4CxDQwjQw_l7xrak-D';
@@ -37,8 +37,11 @@ const $=id=>document.getElementById(id),mx=n=>'$'+Number(n).toLocaleString('es-M
 async function rpc(fn,b){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});if(!r.ok)throw new Error(r.status);return r.json()}
 let clave='',cerr=false;
 $('lb').onclick=()=>$('lb').classList.remove('on');
-$('go').onclick=async()=>{clave=$('k').value;$('lm').textContent='';try{const r=await rpc('subasta_admin',{p_clave:clave});if(!r.ok){$('lm').textContent='Clave incorrecta';return}$('login').hidden=true;$('app').hidden=false;draw(r)}catch(e){$('lm').textContent='No pude conectar'}};
+$('go').onclick=async()=>{clave=$('k').value;$('lm').textContent='';try{const r=await rpc('subasta_admin',{p_clave:clave});if(!r.ok){$('lm').textContent='Clave incorrecta';return}$('login').hidden=true;$('app').hidden=false;draw(r);links()}catch(e){$('lm').textContent='No pude conectar'}};
 $('k').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+async function links(){const r=await rpc('subasta_admin_enlaces',{p_clave:clave});if(!r.ok)return;const D=$('lk');D.textContent='';
+ r.personas.forEach(p=>{const u=location.href.replace(/subasta-admin\.html.*$/,'subasta.html?t='+p.token);const d=el('div','it');d.appendChild(el('b','',p.nombre));d.appendChild(el('div','msg',p.contacto+' · '+p.piezas+' pieza(s) con competencia · '+p.ofertas+' oferta(s)'));
+  const i=el('input');i.value=u;i.readOnly=true;i.onclick=()=>i.select();d.appendChild(i);const b=el('button','btn ghost','Copiar liga');b.style.cssText='width:auto;margin-top:6px';b.onclick=()=>{i.select();navigator.clipboard&&navigator.clipboard.writeText(u);b.textContent='Copiada'};d.appendChild(b);D.appendChild(d)})}
 async function reload(){const r=await rpc('subasta_admin',{p_clave:clave});if(r.ok)draw(r)}
 $('cl').onclick=async()=>{await rpc('subasta_admin_cerrar',{p_clave:clave,p_cerrada:!cerr});reload()};
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
