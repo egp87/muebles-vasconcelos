@@ -53,6 +53,7 @@ function card(it,cerrada){const c=el('div','card');
  if(!it.disputada){const g=el('span','badge b-ok','✓ Ganaste');b.appendChild(g);b.appendChild(kv('Precio',mx(it.pago)))}
  else{
   b.appendChild(kv('Personas que la quieren',it.personas));
+  if(it.otros&&it.otros.length){const o=el('div','ar','También la quieren: '+it.otros.join(', ')+'. Si quieren, pónganse de acuerdo entre ustedes.');b.appendChild(o)}
   b.appendChild(kv(it.cantidad>1?'Valor de referencia (lote completo)':'Valor de referencia',mx(it.ref)));
   if(cerrada){
    if(it.estado==='ganaste'){b.appendChild(el('span','badge b-ok','✓ Ganaste'));b.appendChild(kv('Pagas',mx(it.pago)))}
