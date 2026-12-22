@@ -21,6 +21,9 @@ label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
 @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:16px}}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px}
 [hidden]{display:none!important}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 14px;margin-top:16px;z-index:6}
+.bar .btn{font-size:17px;padding:14px}
+.sheet h3{margin:0 0 8px;font-size:23px}.sheet p{margin:0 0 14px;color:var(--tx2)}.sheet .btn+.btn{margin-top:8px}
 
 .tot{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:12px;z-index:5}
 .tot .big{font-size:32px;font-weight:700;line-height:1.1}.tot .sm{color:var(--tx2);font-size:14px}
@@ -35,8 +38,10 @@ h2.sec{font-size:20px;margin:20px 0 10px;border-top:1px solid var(--line);paddin
 <div id="app" hidden>
  <div class="tot"><div class="sm" id="tl">Total a pagar</div><div class="big" id="tt">$0</div><div class="sm" id="ts"></div></div>
  <p class="sub" id="ex"></p>
- <div id="s1"></div><div id="s2"></div>
+ <div id="s1"></div><div id="s2"></div><div class="bar" id="bar" hidden><button class="btn" type="button" id="send">Enviar mis ofertas</button><div class="msg" id="smsg"></div></div>
 </div>
+<div class="modal" id="rec"><div class="sheet"><h3>¡Enviado!</h3><p id="rect"></p><button class="btn" type="button" id="recok">Listo</button></div></div>
+<div class="modal" id="cf"><div class="sheet"><h3>Faltan piezas</h3><p id="cft"></p><button class="btn" type="button" id="cfok">Enviar así</button><button class="btn ghost" type="button" id="cfno">Revisar</button></div></div>
 <div class="lb" id="lb"><img id="lbi" alt=""></div>
 <script>
 const SB='https://ykspzuutknihzdotztjg.supabase.co',KEY='sb_publishable_edcNet92Vvs8i4CxDQwjQw_l7xrak-D';
@@ -47,6 +52,9 @@ async function rpc(fn,b){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function kv(a,b){const d=el('div','kv');d.append(el('span','',a));d.appendChild(el('b','',b));return d}
 $('lb').onclick=()=>$('lb').classList.remove('on');
+let INP=[],BASE=0,CER=false;
+const num=v=>parseInt((v||'').replace(/[^0-9]/g,''),10)||0;
+function upTot(){if(CER)return;const sum=BASE+INP.reduce((t,o)=>t+num(o.inp.value),0),sin=INP.filter(o=>!num(o.inp.value)).length;$('tt').textContent=mx(sum);const sucio=INP.some(o=>num(o.inp.value)&&num(o.inp.value)!==o.it.mi_oferta);$('ts').textContent=sin?sin+' pieza(s) sin oferta':(sucio?'Ofertas escritas. Falta tocar Enviar.':'Ya ofertaste en todas')}
 function card(it,cerrada){const c=el('div','card');
  if(PH[it.id]){const im=el('img','ph');im.src='img/'+PH[it.id]+'.jpg';im.alt=it.nombre;im.loading='lazy';im.onclick=()=>{$('lbi').src=im.src;$('lb').classList.add('on')};c.appendChild(im)}else c.appendChild(el('div','ph','Sin foto'));
  const b=el('div','body');b.appendChild(el('div','nm',it.nombre+(it.cantidad>1?' ('+it.cantidad+' piezas)':'')));b.appendChild(el('div','ar',it.area));
@@ -60,14 +68,9 @@ function card(it,cerrada){const c=el('div','card');
    else if(it.estado==='perdiste'){b.appendChild(el('span','badge b-no','No ganaste'));if(it.mi_oferta)b.appendChild(kv('Tu oferta',mx(it.mi_oferta)))}
    else b.appendChild(el('span','badge b-no','Sin ofertas'));
   }else{
-   if(it.mi_oferta)b.appendChild(kv('Tu oferta',mx(it.mi_oferta)));
-   const row=el('div','row');const inp=el('input');inp.inputMode='numeric';inp.placeholder='Monto, ej. 3000';inp.value=it.mi_oferta||'';
-   const bt=el('button','btn',it.mi_oferta?'Cambiar':'Ofertar');bt.type='button';row.append(inp,bt);b.appendChild(row);
-   const m=el('div','msg');b.appendChild(m);
-   bt.onclick=async()=>{const v=parseInt((inp.value||'').replace(/[^0-9]/g,''),10);if(!v){m.className='msg err';m.textContent='Escribe cuánto ofreces, en pesos.';return}
-    bt.disabled=true;m.className='msg';m.textContent='Guardando…';
-    try{const r=await rpc('sub2_ofertar',{p_token:TK,p_item:it.id,p_monto:v});if(r.ok){await load();return}m.className='msg err';m.textContent=r.error==='cerrada'?'Las ofertas ya están cerradas.':'No se pudo guardar. Intenta de nuevo.'}catch(e){m.className='msg err';m.textContent='No se pudo guardar. Intenta de nuevo.'}
-    bt.disabled=false};
+   if(it.mi_oferta)b.appendChild(kv('Oferta enviada',mx(it.mi_oferta)));
+   const inp=el('input');inp.inputMode='numeric';inp.placeholder='Tu oferta en pesos, ej. 3000';inp.value=it.mi_oferta||'';
+   b.appendChild(inp);INP.push({it,inp});inp.oninput=upTot;
   }}
  c.appendChild(b);return c}
 async function load(){
@@ -75,16 +78,36 @@ async function load(){
  try{const r=await rpc('sub2_mi',{p_token:TK});if(!r.ok){$('status').textContent='Esta liga no es válida. Pide que te la manden otra vez.';return}
   $('status').textContent=(!r.cerrada&&r.cierra_en)?'Ofertas abiertas hasta '+new Date(r.cierra_en).toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'America/Monterrey'})+' (hora de Monterrey).':'';$('app').hidden=false;
   $('h1').textContent='Hola, '+r.nombre.split(' ')[0];
-  const its=r.items,cer=r.cerrada;
+  const its=r.items,cer=r.cerrada;CER=cer;INP=[];
   const tot=its.reduce((s,i)=>s+(i.pago||0),0);
   $('tt').textContent=mx(tot);$('tl').textContent=cer?'Total a pagar':'Total a pagar (con tus ofertas de hoy)';
-  const mias=its.filter(i=>!i.disputada),disp=its.filter(i=>i.disputada);
+  const mias=its.filter(i=>!i.disputada),disp=its.filter(i=>i.disputada);BASE=mias.reduce((t,i)=>t+(i.pago||0),0);
   const sin=disp.filter(i=>!i.mi_oferta).length;
   $('ts').textContent=cer?(disp.filter(i=>i.estado==='ganaste').length+' de '+disp.length+' piezas disputadas ganadas'):(sin?sin+' pieza(s) por ofertar':disp.length?'Ya ofertaste en todas':'');
   $('ex').textContent=cer?'Estos son los resultados. Te contactaremos para coordinar pago y entrega.':(disp.length?'Las piezas de abajo las pidió más de una persona. Escribe cuánto ofreces: quien ofrezca más, se la lleva. Las ofertas son privadas y puedes cambiarlas mientras esté abierto. El total de arriba se actualiza con tus ofertas.':'Todas tus piezas son tuyas, nadie más las pidió.');
   const s1=$('s1'),s2=$('s2');s1.textContent='';s2.textContent='';
   if(disp.length){s1.appendChild(el('h2','sec',cer?'Piezas disputadas':'Por ofertar ('+disp.length+')'));const g=el('div','grid');disp.forEach(i=>g.appendChild(card(i,cer)));s1.appendChild(g)}
+  $('bar').hidden=cer||!disp.length;if(!cer)upTot();
   if(mias.length){s2.appendChild(el('h2','sec','Ya son tuyas ('+mias.length+')'));const g=el('div','grid');mias.forEach(i=>g.appendChild(card(i,cer)));s2.appendChild(g)}
  }catch(e){$('status').textContent='No pude cargar tus piezas. Recarga la página.'}}
+async function doSend(){
+ const sb=$('send'),m=$('smsg');sb.disabled=true;m.className='msg';m.textContent='Enviando…';
+ let ok=0,fail=0,cerr=false;
+ for(const o of INP){const v=num(o.inp.value);if(!v||v===o.it.mi_oferta)continue;
+  try{const r=await rpc('sub2_ofertar',{p_token:TK,p_item:o.it.id,p_monto:v});if(r.ok){o.it.mi_oferta=v;ok++}else{fail++;if(r.error==='cerrada')cerr=true}}catch(e){fail++}}
+ sb.disabled=false;
+ if(cerr){m.className='msg err';m.textContent='Las ofertas ya están cerradas.';return}
+ if(fail){m.className='msg err';m.textContent='No se pudieron enviar '+fail+' oferta(s). Toca Enviar otra vez.';return}
+ m.textContent='';const n=INP.filter(o=>num(o.inp.value)).length;
+ await load();
+ $('rect').textContent='Recibimos tus '+n+' oferta(s). Puedes cambiarlas y volver a enviar mientras estén abiertas las ofertas. Mañana te mandamos los resultados.';
+ $('rec').classList.add('on')}
+$('send').onclick=()=>{const m=$('smsg');
+ if(!INP.some(o=>num(o.inp.value))){m.className='msg err';m.textContent='Escribe tu oferta en al menos una pieza.';return}
+ const vac=INP.filter(o=>!num(o.inp.value)).length;
+ if(vac){$('cft').textContent='Te faltan '+vac+' pieza(s) sin oferta. Si no ofertas, no entran en tu compra. ¿Enviar así?';$('cf').classList.add('on')}else doSend()};
+$('cfok').onclick=()=>{$('cf').classList.remove('on');doSend()};
+$('cfno').onclick=()=>$('cf').classList.remove('on');
+$('recok').onclick=()=>$('rec').classList.remove('on');
 load();
 </script></body></html>
