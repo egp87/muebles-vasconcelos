@@ -22,7 +22,7 @@ label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px}
 [hidden]{display:none!important}
 .bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 14px;margin-top:16px;z-index:6}
-.bar .btn{font-size:17px;padding:14px}
+.bar .btn{font-size:17px;padding:14px}.bar .btn.recibido{background:#E8F5EC;color:#1A7F37;border:1px solid #1A7F37}
 .sheet h3{margin:0 0 8px;font-size:23px}.sheet p{margin:0 0 14px;color:var(--tx2)}.sheet .btn+.btn{margin-top:8px}
 
 .tot{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:12px;z-index:5}
@@ -40,7 +40,7 @@ h2.sec{font-size:20px;margin:20px 0 10px;border-top:1px solid var(--line);paddin
  <p class="sub" id="ex"></p>
  <div id="s1"></div><div id="s2"></div><div class="bar" id="bar" hidden><button class="btn" type="button" id="send">Enviar mis ofertas</button><div class="msg" id="smsg"></div></div>
 </div>
-<div class="modal" id="rec"><div class="sheet"><h3>¡Enviado!</h3><p id="rect"></p><button class="btn" type="button" id="recok">Listo</button></div></div>
+<div class="modal" id="rec"><div class="sheet"><h3>¡Recibimos tu propuesta!</h3><p id="rect"></p><button class="btn" type="button" id="recok">Listo</button></div></div>
 <div class="modal" id="cf"><div class="sheet"><h3>Faltan piezas</h3><p id="cft"></p><button class="btn" type="button" id="cfok">Enviar así</button><button class="btn ghost" type="button" id="cfno">Revisar</button></div></div>
 <div class="lb" id="lb"><img id="lbi" alt=""></div>
 <script>
@@ -54,7 +54,7 @@ function kv(a,b){const d=el('div','kv');d.append(el('span','',a));d.appendChild(
 $('lb').onclick=()=>$('lb').classList.remove('on');
 let INP=[],BASE=0,CER=false;
 const num=v=>parseInt((v||'').replace(/[^0-9]/g,''),10)||0;
-function upTot(){if(CER)return;const sum=BASE+INP.reduce((t,o)=>t+num(o.inp.value),0),sin=INP.filter(o=>!num(o.inp.value)).length;$('tt').textContent=mx(sum);const sucio=INP.some(o=>num(o.inp.value)&&num(o.inp.value)!==o.it.mi_oferta);$('ts').textContent=sin?sin+' pieza(s) sin oferta':(sucio?'Ofertas escritas. Falta tocar Enviar.':'Ya ofertaste en todas')}
+function upTot(){if(CER)return;const sum=BASE+INP.reduce((t,o)=>t+num(o.inp.value),0),sin=INP.filter(o=>!num(o.inp.value)).length;$('tt').textContent=mx(sum);const sucio=INP.some(o=>num(o.inp.value)&&num(o.inp.value)!==o.it.mi_oferta);$('ts').textContent=sin?sin+' pieza(s) sin oferta':(sucio?'Ofertas escritas. Falta tocar Enviar.':'Ya ofertaste en todas');const hay=INP.some(o=>o.it.mi_oferta),sb=$('send');sb.className=(hay&&!sucio)?'btn recibido':'btn';sb.textContent=(hay&&!sucio)?'✓ Recibimos tu propuesta':(hay?'Enviar cambios':'Enviar mis ofertas');if(sucio||!hay)$('smsg').textContent=''}
 function card(it,cerrada){const c=el('div','card');
  if(PH[it.id]){const im=el('img','ph');im.src='img/'+PH[it.id]+'.jpg';im.alt=it.nombre;im.loading='lazy';im.onclick=()=>{$('lbi').src=im.src;$('lb').classList.add('on')};c.appendChild(im)}else c.appendChild(el('div','ph','Sin foto'));
  const b=el('div','body');b.appendChild(el('div','nm',it.nombre+(it.cantidad>1?' ('+it.cantidad+' piezas)':'')));b.appendChild(el('div','ar',it.area));
@@ -100,7 +100,7 @@ async function doSend(){
  if(fail){m.className='msg err';m.textContent='No se pudieron enviar '+fail+' oferta(s). Toca Enviar otra vez.';return}
  m.textContent='';const n=INP.filter(o=>num(o.inp.value)).length;
  await load();
- $('rect').textContent='Recibimos tus '+n+' oferta(s). Puedes cambiarlas y volver a enviar mientras estén abiertas las ofertas. Mañana te mandamos los resultados.';
+ $('rect').textContent='Tenemos tus '+n+' oferta(s) guardadas. Puedes cambiarlas y volver a enviar mientras estén abiertas las ofertas. Mañana te mandamos los resultados.';
  $('rec').classList.add('on')}
 $('send').onclick=()=>{const m=$('smsg');
  if(!INP.some(o=>num(o.inp.value))){m.className='msg err';m.textContent='Escribe tu oferta en al menos una pieza.';return}
