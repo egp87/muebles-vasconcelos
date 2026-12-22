@@ -73,7 +73,7 @@ function card(it,cerrada){const c=el('div','card');
 async function load(){
  if(!TK){$('status').textContent='Esta liga es personal. Usa la liga que te mandaron.';return}
  try{const r=await rpc('sub2_mi',{p_token:TK});if(!r.ok){$('status').textContent='Esta liga no es válida. Pide que te la manden otra vez.';return}
-  $('status').textContent='';$('app').hidden=false;
+  $('status').textContent=(!r.cerrada&&r.cierra_en)?'Ofertas abiertas hasta '+new Date(r.cierra_en).toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'America/Monterrey'})+' (hora de Monterrey).':'';$('app').hidden=false;
   $('h1').textContent='Hola, '+r.nombre.split(' ')[0];
   const its=r.items,cer=r.cerrada;
   const tot=its.reduce((s,i)=>s+(i.pago||0),0);

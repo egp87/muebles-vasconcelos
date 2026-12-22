@@ -50,7 +50,7 @@ $('k').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
 async function reload(){const r=await rpc('sub2_admin',{p_clave:clave});if(r.ok)draw(r)}
 $('cl').onclick=async()=>{await rpc('subasta_admin_cerrar',{p_clave:clave,p_cerrada:!cerr});reload()};
 const EST={ganaste:'Ganó',perdiste:'No ganó',abierta:'Abierta',sin_ofertas:'Sin ofertas'};
-function draw(r){cerr=r.cerrada;$('cl').textContent=cerr?'Reabrir ofertas':'Cerrar ofertas y fijar ganadores';$('st').textContent=cerr?'Las ofertas están CERRADAS. Los resultados son finales.':'Las ofertas están abiertas. Los montos son provisionales hasta que cierres.';
+function draw(r){cerr=r.cerrada;$('cl').textContent=cerr?'Reabrir ofertas':'Cerrar ofertas y fijar ganadores';$('st').textContent=cerr?'Las ofertas están CERRADAS. Los resultados son finales.':'Las ofertas están abiertas'+(r.cierra_en?' y se cierran solas el '+new Date(r.cierra_en).toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'America/Monterrey'})+'':'')+'. Los montos son provisionales hasta que cierren.';
  const P=$('pp');P.textContent='';const K=$('lk');K.textContent='';
  r.personas.forEach(p=>{const m=p.mi,its=m.items,tot=its.reduce((s,i)=>s+(i.pago||0),0);
   const d=el('div','it');d.appendChild(el('h3','',m.nombre+' · '+mx(tot)));d.appendChild(el('div','msg',m.contacto));
