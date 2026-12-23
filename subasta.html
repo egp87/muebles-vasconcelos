@@ -21,6 +21,7 @@ label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
 @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:16px}}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px}
 [hidden]{display:none!important}
+@media print{.tot{position:static}.btn,.lb{display:none!important}.card{break-inside:avoid}}
 .bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 14px;margin-top:16px;z-index:6}
 .bar .btn{font-size:17px;padding:14px}.bar .btn.recibido{background:#E8F5EC;color:#1A7F37;border:1px solid #1A7F37}
 .sheet h3{margin:0 0 8px;font-size:23px}.sheet p{margin:0 0 14px;color:var(--tx2)}.sheet .btn+.btn{margin-top:8px}
@@ -61,7 +62,7 @@ function card(it,cerrada){const c=el('div','card');
  if(!it.disputada){const g=el('span','badge b-ok','✓ Ganaste');b.appendChild(g);b.appendChild(kv('Precio',mx(it.pago)))}
  else{
   b.appendChild(kv('Personas que la quieren',it.personas));
-  if(it.otros&&it.otros.length){const o=el('div','ar','También la quieren: '+it.otros.join(', ')+'. Si quieren, pónganse de acuerdo entre ustedes.');b.appendChild(o)}
+  if(!cerrada&&it.otros&&it.otros.length){const o=el('div','ar','También la quieren: '+it.otros.join(', ')+'. Si quieren, pónganse de acuerdo entre ustedes.');b.appendChild(o)}
   b.appendChild(kv(it.cantidad>1?'Valor de referencia (lote completo)':'Valor de referencia',mx(it.ref)));
   if(cerrada){
    if(it.estado==='ganaste'){b.appendChild(el('span','badge b-ok','✓ Ganaste'));b.appendChild(kv('Pagas',mx(it.pago)))}
@@ -81,6 +82,12 @@ async function load(){
   const its=r.items,cer=r.cerrada;CER=cer;INP=[];
   const tot=its.reduce((s,i)=>s+(i.pago||0),0);
   $('tt').textContent=mx(tot);$('tl').textContent=cer?'Total a pagar':'Total a pagar (con tus ofertas de hoy)';
+  if(cer){const gan=its.filter(i=>(i.pago||0)>0),per=its.filter(i=>!(i.pago>0));$('s1').textContent='';$('s2').textContent='';
+   $('tl').textContent='Total a pagar';$('tt').textContent=mx(tot);$('ts').textContent=gan.length?gan.length+' pieza(s) ganadas':'No ganaste piezas';
+   $('ex').textContent=gan.length?'Estos son los resultados finales. El monto es el mismo que se puede facturar. Te contactaremos para coordinar pago y recolección.':'Gracias por participar. Otra persona ofertó más alto en las piezas que pediste.';
+   if(gan.length){$('s1').appendChild(el('h2','sec','Lo que te llevaste ('+gan.length+')'));const g=el('div','grid');gan.forEach(i=>g.appendChild(card(i,true)));$('s1').appendChild(g);const pb=el('button','btn ghost','Guardar mi resumen en PDF');pb.type='button';pb.style.margin='14px 0';pb.onclick=()=>window.print();$('s1').appendChild(pb)}
+   if(per.length){$('s2').appendChild(el('h2','sec','No ganaste ('+per.length+')'));const g=el('div','grid');per.forEach(i=>g.appendChild(card(i,true)));$('s2').appendChild(g)}
+   $('bar').hidden=true;return}
   const mias=its.filter(i=>!i.disputada),disp=its.filter(i=>i.disputada);BASE=mias.reduce((t,i)=>t+(i.pago||0),0);
   const sin=disp.filter(i=>!i.mi_oferta).length;
   $('ts').textContent=cer?(disp.filter(i=>i.estado==='ganaste').length+' de '+disp.length+' piezas disputadas ganadas'):(sin?sin+' pieza(s) por ofertar':disp.length?'Ya ofertaste en todas':'');
